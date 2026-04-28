@@ -1,0 +1,39 @@
+DROP TABLE IF EXISTS between_product_cart CASCADE;
+DROP TABLE IF EXISTS cart CASCADE;
+DROP TABLE IF EXISTS session CASCADE;
+DROP TABLE IF EXISTS product CASCADE;
+DROP TABLE IF EXISTS account CASCADE;
+
+CREATE TABLE account (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(255) UNIQUE,
+    nickname VARCHAR(255),
+    password VARCHAR(255)
+);
+
+CREATE TABLE session (
+    id SERIAL PRIMARY KEY,
+    value VARCHAR(255) UNIQUE NOT NULL,
+    user_id INTEGER REFERENCES account(id) ON DELETE CASCADE
+);
+
+CREATE TABLE product (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    price NUMERIC(10, 2) NOT NULL
+);
+
+CREATE TABLE cart (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES account(id) ON DELETE CASCADE,
+    isCheckedout BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE between_product_cart (
+    cart_id INTEGER REFERENCES cart(id) ON DELETE CASCADE,
+    product_id INTEGER REFERENCES product(id) ON DELETE CASCADE,
+    quantity INTEGER NOT NULL DEFAULT 1,
+    isShipped BOOLEAN NOT NULL DEFAULT FALSE,
+    isReturned BOOLEAN NOT NULL DEFAULT FALSE,
+    PRIMARY KEY (cart_id, product_id)
+);

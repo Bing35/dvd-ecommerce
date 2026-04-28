@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('store') }}">Store</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('orders') }}">Orders</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% block nav %}{% endblock %}
+        {% if g.username %}
+            <span class="nav-username">Welcome, {{ g.username }}</span>
+        {% endif %}
+    </nav>
+
+    <main>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<h2>Register</h2>
+
+{% if error %}
+<div class="alert alert-danger">
+    {{ error }}
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('register') }}">
+    <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+    <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <small class="form-text-muted">
+            Password must be > 12 characters and contain at least one lowercase letter, one uppercase letter, and one number.
+        </small>
+    </div>
+    <div>
+        <label for="verify_password">Verify Password:</label>
+        <input type="password" id="verify_password" name="verify_password" required>
+    </div>
+    <button type="submit">Register</button>
+</form>
+{% endblock %}

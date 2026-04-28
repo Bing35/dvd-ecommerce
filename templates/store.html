@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Store{% endblock %}
+
+{% block content %}
+<h2>DVD Store</h2>
+<div class="dvd-container">
+    {% for dvd in dvds %}
+    <div class="dvd-card">
+        <h3>{{ dvd.title }}</h3>
+        <p>Price: ${{ "%.2f"|format(dvd.price) }}</p>
+        <form action="{{ url_for('cart') }}" method="POST">
+            <input type="hidden" name="dvd_id" value="{{ dvd.id }}">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

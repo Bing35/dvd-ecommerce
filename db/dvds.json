@@ -1,0 +1,12 @@
+[
+    {"id": 1, "title": "The Matrix DVD", "price": 14.99},
+    {"id": 2, "title": "Inception DVD", "price": 12.99},
+    {"id": 3, "title": "Interstellar DVD", "price": 15.99},
+    {"id": 4, "title": "The Dark Knight DVD", "price": 10.99},
+    {"id": 5, "title": "Avengers: Endgame DVD", "price": 13.99},
+    {"id": 6, "title": "Jurassic Park DVD", "price": 9.99},
+    {"id": 7, "title": "The Godfather DVD", "price": 11.99},
+    {"id": 8, "title": "Pulp Fiction DVD", "price": 12.49},
+    {"id": 9, "title": "Forrest Gump DVD", "price": 10.49},
+    {"id": 10, "title": "Gladiator DVD", "price": 11.49}
+]

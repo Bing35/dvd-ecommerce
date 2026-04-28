@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block title %}Order History{% endblock %}
+
+{% block content %}
+<h2>Your Orders</h2>
+
+{% if orders %}
+    <ul class="orders-list">
+        {% for order in orders %}
+        <li class="order-item">
+            <h3 class="order-header">Order ID: <span class="order-id-span">{{ order.orderid }}</span></h3>
+            <ul class="order-items-list">
+                {% for item in order['items'] %}
+                <li class="order-detail-item">
+                    <div>
+                        <strong>{{ item.title }}</strong> x{{ item.quantity }}
+                        <br>
+                        <small>Status: 
+                            {% if item.get('status') == 'returned' %}
+                                <span class="status-returned">Returned</span>
+                            {% elif item.isShipped %}
+                                <span class="status-shipped">Shipped</span>
+                            {% else %}
+                                <span class="status-not-shipped">Not Shipped</span>
+                            {% endif %}
+                        </small>
+                    </div>
+                    <div class="item-actions-container">
+                        <div class="item-price">${{ "%.2f"|format(item.price * item.quantity) }}</div>
+                        {% if not item.isShipped and item.get('status') != 'returned' %}
+                        <form onsubmit="event.preventDefault(); fetch('{{ url_for('checkout') }}', {method: 'PATCH', body: new FormData(this)}).then(() => window.location.reload());" class="inline-form">
+                            <input type="hidden" name="order_id" value="{{ order.orderid }}">
+                            <input type="hidden" name="item_id" value="{{ item.id }}">
+                            <button type="submit" class="btn-return">Return Item</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You have not placed any orders yet.</p>
+{% endif %}
+
+<div class="margin-top-20">
+    <a href="{{ url_for('store') }}"><button>Continue Shopping</button></a>
+</div>
+{% endblock %}

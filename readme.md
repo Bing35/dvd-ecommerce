@@ -1,0 +1,1 @@
+A DVD E-Commmerce web application using python, flask, postgresql, html, and css

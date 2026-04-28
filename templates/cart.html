@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+<h2>Your Shopping Cart</h2>
+
+{% if cart %}
+    <ul class="cart-list">
+        {% for item in cart %}
+        <li class="cart-item">
+            <span>{{ item.title }} x{{ item.quantity }} (${{ "%.2f"|format(item.price) }} each)</span>
+            <span>${{ "%.2f"|format(item.price * item.quantity) }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    <div class="cart-total">
+        <p>Total: ${{ "%.2f"|format(total) }}</p>
+    </div>
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+
+<div class="cart-actions">
+    <a href="{{ url_for('store') }}"><button>Continue Shopping</button></a>
+    {% if cart %}
+    <form action="{{ url_for('checkout') }}" method="POST">
+        <button type="submit" class="btn-checkout">Checkout</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}
